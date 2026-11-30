@@ -30,11 +30,13 @@ See [Shared hotkeys](<./demo-vault/01 Shared hotkeys.md>) for setup, ordering an
 
 | Plugin                                                                            | Features                           | How `Hotkey Fallback` differs                                                |
 | --------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------- |
+| [`Command Shortcuts`](https://community.obsidian.md/plugins/shortcuts) | Key sequences, combos and shortcuts scoped to the editor or UI | Related scoping; uses Obsidian's own hotkeys and each command's availability check |
 | [`Commander`](https://community.obsidian.md/plugins/cmdr)                         | Places commands in the interface   | Related command access; uses existing shared hotkeys and availability checks |
+| [`Hotkey Cleaner`](https://community.obsidian.md/plugins/hotkey-cleaner) | Finds and removes hotkeys of missing commands | Related hotkey upkeep; changes dispatch of shared bindings whose commands exist |
 | [`Hotkey Helper`](https://community.obsidian.md/plugins/hotkey-helper)            | Assignment and conflict management | Related hotkey management; changes dispatch of existing shared bindings      |
 | [`Hotkeys Chords`](https://community.obsidian.md/plugins/obsidian-hotkeys-chords) | Key sequences invoke commands      | Related command shortcuts; tries candidates for one existing combination     |
 
-Last searched for similar plugins on 2026-11-03.
+Last searched for similar plugins on 2026-11-24.
 
 ## Installation
 
