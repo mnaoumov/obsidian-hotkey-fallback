@@ -16,7 +16,16 @@ export function cleanup(app: App): void {
 
 export async function runDemo(app: App): Promise<string> {
   cleanup(app);
-  app.commands.addCommand({ checkCallback: () => false, id: PRIMARY_ID, name: 'Shared hotkey demo: Unavailable' });
+  app.commands.addCommand({
+    checkCallback: (checking) => {
+      if (!checking) {
+        throw new Error('The unavailable demo command ran');
+      }
+      return false;
+    },
+    id: PRIMARY_ID,
+    name: 'Shared hotkey demo: Unavailable'
+  });
   return runWithTimeout({
     operationFunction: async () => {
       const result = new Promise<string>((resolve) => {

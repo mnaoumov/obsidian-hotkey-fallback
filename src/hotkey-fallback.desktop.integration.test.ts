@@ -12,7 +12,16 @@ describe('shared hotkeys', () => {
       callback: async ({ app, lib: { pressKey, waitUntil } }) => {
         let runs = 0;
         const ids = ['fallback-popout:primary', 'fallback-popout:secondary'];
-        app.commands.addCommand({ checkCallback: () => false, id: ids[0] ?? '', name: 'Unavailable' });
+        app.commands.addCommand({
+          checkCallback: (checking) => {
+            if (!checking) {
+              throw new Error('The unavailable command ran');
+            }
+            return false;
+          },
+          id: ids[0] ?? '',
+          name: 'Unavailable'
+        });
         app.commands.addCommand({
           callback: () => {
             runs++;
