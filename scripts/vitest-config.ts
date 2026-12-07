@@ -10,6 +10,27 @@ import { fileURLToPath } from 'node:url';
  * its own file suffix so the desktop project does not also collect it and open it against a vault with no
  * notes in it.
  */
+/**
+ * The desktop listing screenshot (`screenshot-desktop-1.png`).
+ */
+const DESKTOP_CAPTURE_TEST_FILES = 'src/**/screenshots.desktop-capture.integration.test.ts';
+
+/**
+ * The README's demo film, which writes PNG frames into `demo-films/` for `encode-demo-films`
+ * (`npm run capture:films`).
+ *
+ * It shares the `*.desktop-capture.` suffix with the listing screenshot, so each of the two desktop
+ * capture projects names its FILE: refreshing the screenshot must not re-record the film, and the other
+ * way round.
+ */
+const FILMS_CAPTURE_DESKTOP_TEST_FILES = 'src/**/shared-hotkey.desktop-capture.integration.test.ts';
+
+/**
+ * The film is one test of five frames, each behind several round trips and a render settle, which is
+ * more than the desktop project's default budget for a single test.
+ */
+const FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS = 300_000;
+
 const DEMO_VAULT_TEST_FILES = 'src/**/*.demo-vault.integration.test.ts';
 
 /**
@@ -50,8 +71,16 @@ export const config = defineObsidianPluginVitestConfig({
       {
         test: {
           ...context.desktop,
-          include: ['src/**/*.desktop-capture.integration.test.ts'],
+          include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'integration-tests:desktop-capture'
+        }
+      },
+      {
+        test: {
+          ...context.desktop,
+          include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
+          name: 'capture-films:desktop',
+          testTimeout: FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS
         }
       },
       {
