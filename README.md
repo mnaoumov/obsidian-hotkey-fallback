@@ -2,27 +2,51 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-hotkey-fallback)](https://github.com/mnaoumov/obsidian-hotkey-fallback/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27hotkey-fallback%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/hotkey-fallback) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-hotkey-fallback?label=Obsidian)](https://github.com/mnaoumov/obsidian-hotkey-fallback/blob/main/manifest.json) [![CI](https://img.shields.io/github/actions/workflow/status/mnaoumov/obsidian-hotkey-fallback/ci.yml?branch=main&label=CI)](https://github.com/mnaoumov/obsidian-hotkey-fallback/actions/workflows/ci.yml) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-hotkey-fallback)
 
-When two commands share a shortcut, an unavailable first command can swallow it. `Hotkey Fallback` tries the next matching command and stops when one is available. Bind commands in Obsidian's Hotkeys settings; its native ordering remains in charge. Desktop only.
+When two commands share a shortcut, runs the first one that is available instead of stopping at an unavailable first match.
 
-![A shared hotkey skips an unavailable command and runs the fallback.](./images/screenshots/screenshot-desktop-1.png)
+<!-- markdownlint-disable MD033 -->
 
-## Demo vault
+<a href="https://github.com/mnaoumov/obsidian-hotkey-fallback/blob/HEAD/images/films/shared-hotkey.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-hotkey-fallback/HEAD/images/films/shared-hotkey.png"><img src="images/films/shared-hotkey.gif" alt="Two commands share Alt+1 in the Hotkeys settings; in a note where the first command is unavailable, pressing Alt+1 runs the second one, which adds a task" width="600"></picture></a>
 
-**The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with a button you can press to watch it happen.
+<!-- markdownlint-enable MD033 -->
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+- One shortcut for mutually exclusive actions: the first command whose availability check passes runs.
+- Bind commands in Obsidian's own Hotkeys settings; their native order stays in charge.
+- Conditional editor commands work through Obsidian's own availability check.
+- No settings, no rewritten hotkeys; disabling the plugin restores native dispatch at once.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+## Quick start
 
-1. Running the `Hotkey Fallback: Open demo vault` command.
-2. Downloading `hotkey-fallback-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-hotkey-fallback/releases). It unzips into a single `hotkey-fallback-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/hotkey-fallback) and enable it.
+2. In Settings, Hotkeys, assign the same shortcut to two commands that are never available at the same time, and press it.
 
-## What it does
+The documentation is an interactive demo vault, with a button that installs two commands on one shortcut and presses it. You can open it by:
 
-The first available command for a shortcut runs. Conditional editor commands work through Obsidian's own availability check. Unloading the plugin restores native dispatch.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-hotkey-fallback/), with nothing installed.
+2. Running the `Hotkey Fallback: Open demo vault` command, on desktop.
+3. Downloading `hotkey-fallback-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-hotkey-fallback/releases).
 
-See [Shared hotkeys](<./demo-vault/01 Shared hotkeys.md>) for setup, ordering and limitations.
+## Feature tour
+
+### Shared hotkeys
+
+Obsidian dispatches a shortcut to its first matching command, and stops there even when that command declines to run. With this plugin, the next matching command gets its turn, so an editor command and a navigation command can share one key. Palette and programmatic runs keep their native behavior. Desktop only, popout windows included.
+
+More: [Shared hotkeys](https://mnaoumov.dev/obsidian-hotkey-fallback/guides/shared-hotkeys/)
+
+### Restore native behavior
+
+The plugin has no settings and never rewrites your hotkeys. Turning it off removes its patches immediately, and the first matching command takes the shortcut again.
+
+More: [Restore native behavior](https://mnaoumov.dev/obsidian-hotkey-fallback/guides/restore-native-behavior/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-hotkey-fallback/): the demo vault as a website, one guide per feature.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `hotkey-fallback`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-hotkey-fallback/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-hotkey-fallback/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-hotkey-fallback/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-hotkey-fallback).
 
 ## See also
 
@@ -37,32 +61,6 @@ See [Shared hotkeys](<./demo-vault/01 Shared hotkeys.md>) for setup, ordering an
 | [`Hotkeys Chords`](https://community.obsidian.md/plugins/obsidian-hotkeys-chords) | Key sequences invoke commands                                  | Related command shortcuts; tries candidates for one existing combination           |
 
 Last searched for similar plugins on 2026-11-24.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/hotkey-fallback).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-hotkey-fallback).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `hotkey-fallback`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
