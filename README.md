@@ -30,7 +30,7 @@ The documentation is an interactive demo vault, with a button that installs two 
 
 ### Shared hotkeys
 
-Obsidian dispatches a shortcut to its first matching command, and stops there even when that command declines to run. With this plugin, the next matching command gets its turn, so an editor command and a navigation command can share one key. Palette and programmatic runs keep their native behavior. Desktop only, popout windows included.
+Obsidian dispatches a shortcut to its first matching command, and stops there even when that command declines to run. With this plugin, the next matching command gets its turn, so an editor command and a navigation command can share one key. Palette and programmatic runs keep their native behavior, and it works on desktop only, popout windows included.
 
 More: [Shared hotkeys](https://mnaoumov.dev/obsidian-hotkey-fallback/guides/shared-hotkeys/)
 
