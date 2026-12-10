@@ -2,18 +2,16 @@
 
 ## 1.0.0
 
-This release has 1 fix and 4 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+Released 2026-11-24. First stable release: the plugin works as in 0.1.0 and now needs Obsidian 1.15.1 or later. 7 maintenance commits (tests, build, refactoring, dependencies) are not listed.
 
-### Fixed
+### Changed
 
-- **test:** hold the test:coverage gate at 100%
+- The minimum Obsidian version is now 1.15.1.
 
 ### Documentation
 
-- **readme:** use the plugin badge line with minimum Obsidian version and CI
-- **changelog:** rewrite the 0.1.0 entry in user terms
-- **readme:** show the Buy Me a Coffee button in the Support section
-- add the changelog and link it from the README
+- A changelog now records every release, and the README links it.
+- The README shows the minimum Obsidian version and the build status, and a Buy Me a Coffee button under Support.
 
 ## 0.1.0
 
