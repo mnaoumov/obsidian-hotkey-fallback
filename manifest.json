@@ -1,7 +1,7 @@
 {
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
-  "description": "Run the next command sharing a hotkey when the first command is unavailable.",
+  "description": "Runs the first available command when two commands share a shortcut, instead of stopping at an unavailable first match.",
   "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
   "id": "hotkey-fallback",
   "isDesktopOnly": true,
