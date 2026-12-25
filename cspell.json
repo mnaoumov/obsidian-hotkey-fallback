@@ -11,6 +11,7 @@
   "dictionaryDefinitions": [],
   "dictionaries": [],
   "words": [
+    "domutils",
     "mnaoumov",
     "Invocables",
     "assemblyscript",
@@ -32,7 +33,6 @@
     "ghsa",
     "hotreload",
     "inlines",
-    "jiti",
     "lezer",
     "liberapay",
     "linkinator",
