@@ -57,6 +57,13 @@
       "manualCheck": "Remove the override when both consumers admit >=14.0.2. Re-run npm audit, the project gate and the integration suites that load webdriverio.",
       "section": "overrides",
       "why": "Clears GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass, glob >=9 <=14.0.1; patched 14.0.2). obsidian-integration-testing pins webdriverio 9, whose @wdio/config and archiver-utils still require glob ^10.2.2 and ^10.0.0, so no direct dependency update reaches the fix. Both call only the retained sync API (sync/globSync), which glob 14 keeps with its CommonJS build. Never use npm audit fix --force: it proposes downgrading the integration harness to 1.1.2. Mirrors the same override in obsidian-advanced-exclude."
+    },
+    "satteri": {
+      "section": "devDependencies",
+      "why": "Held on 0.11 (tilde) so the sweep does not float it to 0.12.0 (published 2026-12-21), which npm cannot resolve: @mnaoumov/typescript-dev-toolkit 16.1.1 declares the optional peer satteri ^0.10.5 || ^0.11.6, and @astrojs/markdown-satteri 0.5.1 depends on satteri ^0.11.7.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/typescript-dev-toolkit/package.json','utf8')).peerDependencies.satteri)\"",
+      "expect": "^0.10.5 || ^0.11.6",
+      "manualCheck": "Go back to a caret range once typescript-dev-toolkit peer-accepts satteri ^0.12.0 (and @astrojs/markdown-satteri depends on it). Re-run the sweep and the docs build."
     }
   }
 }
