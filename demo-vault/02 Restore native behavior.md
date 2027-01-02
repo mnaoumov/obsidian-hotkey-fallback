@@ -4,7 +4,7 @@ Disabling `Hotkey Fallback` removes its patches immediately. With the plugin dis
 
 ## Remove the demo bindings
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Remove demonstration commands
 ---

@@ -12,7 +12,7 @@ The plugin asks whether each matching command is available. The first available 
 
 ## Demonstration
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Run the fallback command
 ---
