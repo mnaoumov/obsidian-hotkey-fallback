@@ -20,7 +20,9 @@ async function populate(): Promise<PopulateFilesParams> {
         shouldHandleProtocolUrls: true,
         startupScriptPath: 'startup.ts'
       },
-      minVersion: '13.8.0',
+      // The notes use the `codescript-toolkit-button` block, which `CodeScript Toolkit` knows only from 16.1.0, so an
+      // older copy left installed in a warm checkout is re-downloaded rather than reused.
+      minVersion: '16.1.0',
       pluginId: CODE_SCRIPT_TOOLKIT_PLUGIN_ID
     }]
   });

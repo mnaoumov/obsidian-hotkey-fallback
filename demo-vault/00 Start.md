@@ -6,7 +6,7 @@ Sharing one hotkey between commands normally stops at the first match, even when
 
 The code button below renders as a captioned rectangle in Obsidian. Clicking it installs two demonstration commands on `Alt+1`, sends that key, and displays the result underneath. The `</>` toggle reveals the source.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Try the shared hotkey
 ---
